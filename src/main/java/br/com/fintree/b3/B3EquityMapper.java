@@ -27,6 +27,8 @@ public final class B3EquityMapper {
             position.source = "B3";
             position.ticker = text(row, "tickerSymbol");
             position.marketId = marketId(text(row, "productTypeName"), text(row, "productCategoryName"));
+            position.bookId = InvestmentBooks.bookId(position.marketId);
+            position.liquidity = InvestmentBooks.liquidity(position.bookId);
             position.productType = text(row, "productTypeName");
             position.broker = text(row, "participantName");
             position.quantity = quantity;
