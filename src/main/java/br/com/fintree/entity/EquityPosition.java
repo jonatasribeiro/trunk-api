@@ -15,6 +15,8 @@ public class EquityPosition extends PanacheMongoEntity {
     public String source;
     public String ticker;
     public String marketId;
+    public String bookId;
+    public String liquidity;
     public String productType;
     public String broker;
     public BigDecimal quantity;

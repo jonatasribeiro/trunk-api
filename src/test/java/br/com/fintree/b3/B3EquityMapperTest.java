@@ -35,19 +35,26 @@ class B3EquityMapperTest {
                   {"tickerSymbol":"VALE3","productTypeName":"Ações","equitiesQuantity":0,"updateValue":0},
                   {"tickerSymbol":"HGLG11","productTypeName":"FII","productCategoryName":"Fundo imobiliário",
                    "equitiesQuantity":10,"closingPrice":160,"updateValue":1600,"participantName":"Genial",
-                   "referenceDate":"2026-11-27"}
+                   "referenceDate":"2026-11-27"},
+                  {"tickerSymbol":"AAPL34","productTypeName":"BDR","equitiesQuantity":5,"updateValue":700},
+                  {"tickerSymbol":"PQLL11","productTypeName":"FIP","equitiesQuantity":1,"updateValue":1000}
                 ]}}
                 """;
 
         List<EquityPosition> positions = B3EquityMapper.positions("user", mapper.readTree(body), syncedAt);
 
-        assertEquals(2, positions.size());
+        assertEquals(4, positions.size());
         assertEquals("PETR4", positions.get(0).ticker);
         assertEquals("acoes", positions.get(0).marketId);
+        assertEquals("local_equity", positions.get(0).bookId);
+        assertEquals("liquid", positions.get(0).liquidity);
         assertEquals("XP", positions.get(0).broker);
         assertEquals(LocalDate.parse("2026-11-27"), positions.get(0).referenceDate);
         assertEquals(0, positions.get(0).marketValue.compareTo(new java.math.BigDecimal("3850")));
         assertEquals("fii", positions.get(1).marketId);
+        assertEquals("local_real_estate", positions.get(1).bookId);
+        assertEquals("global_equity", positions.get(2).bookId);
+        assertEquals("illiquid", positions.get(3).liquidity);
     }
 
     @Test
